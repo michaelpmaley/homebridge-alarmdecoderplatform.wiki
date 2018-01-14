@@ -5,10 +5,10 @@ This is secton is to capture most of my internal development notes.
 2. Raspberry Pi 3, Kingston microSD card, Raspbian Stretch Lite, DHCP reservation
 
 3. Install Homebridge
-   $ sudo apt-get install git make
+`` $ sudo apt-get install git make
    $ curl -sL https://deb.nodesource.com/setup_9.x | sudo -E bash -
    $ sudo apt-get install -y nodejs
-   $ sudo apt-get install libavahi-compat-libdnssd-dev
+``   $ sudo apt-get install libavahi-compat-libdnssd-dev
    % https://docs.npmjs.com/getting-started/fixing-npm-permissions  (Option 2)  make npm global folder accessible without sudo problems
    $ npm config get prefix      (=> /usr)
    $ sudo mkdir /opt/npm-global
