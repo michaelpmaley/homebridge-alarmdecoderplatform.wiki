@@ -9,7 +9,7 @@ This is secton is to capture most of my internal development notes.
    $ curl -sL https://deb.nodesource.com/setup_9.x | sudo -E bash -
    $ sudo apt-get install -y nodejs
    $ sudo apt-get install libavahi-compat-libdnssd-dev
-   # https://docs.npmjs.com/getting-started/fixing-npm-permissions  (Option 2)  make npm global folder accessible without sudo problems
+   + https://docs.npmjs.com/getting-started/fixing-npm-permissions  (Option 2)  make npm global folder accessible without sudo problems
    $ npm config get prefix      (=> /usr)
    $ sudo mkdir /opt/npm-global
    $ sudo chown -R pi:pi /opt/npm-global
@@ -31,6 +31,7 @@ This is secton is to capture most of my internal development notes.
 
 6. Run as a service
    $ sudo nano /etc/default/homebridge
+``
    # Defaults / Configuration options for homebridge 
    # The following settings tells homebridge where to find the config.json file and where to persist the data (i.e. pairing and others)
    HOMEBRIDGE_OPTS=-U /opt/homebridge
@@ -38,8 +39,10 @@ This is secton is to capture most of my internal development notes.
    # If you uncomment the following line, homebridge will log more
    # You can display this via systemd's journalctl: journalctl -f -u homebridge
    # DEBUG=*
+``
 
    $ sudo nano /etc/systemd/system/homebridge.service
+``
    [Unit]
    Description=Node.js HomeKit Server 
    After=syslog.target network-online.target
@@ -55,6 +58,7 @@ This is secton is to capture most of my internal development notes.
 
    [Install]
    WantedBy=multi-user.target
+``
 
    $ sudo chmod -R 0777 /opt/homebridge
    $ sudo systemctl daemon-reload
